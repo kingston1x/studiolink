@@ -161,7 +161,7 @@ app.patch('/api/admin/reviews/:id', auth('admin'), h(async (req, res) => {
   await Review.findByIdAndUpdate(req.params.id, { hidden: req.body.hidden === true });
   res.json({ ok: true });
 }));
-app.use(express.static(fileURLToPath(new URL('../client/dist', import.meta.url))));
+app.use(express.static(fileURLToPath(new URL('../frontend/dist', import.meta.url))));
 app.use((e, req, res, next) => res.status(400).json({ error: e.code === 'LIMIT_FILE_SIZE' ? 'File must be under 5 MB' : 'Bad request' }));
 
 await mongoose.connect(MONGO_URI);
