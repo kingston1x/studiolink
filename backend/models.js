@@ -22,7 +22,8 @@ export const Studio = model('Studio', new Schema({
   type: { type: String, enum: ['studio', 'producer'], default: 'studio' },
   genres: String, equipment: String,
   photos: [String], audio: [String],
-  openSlots: [Date]
+  openSlots: [Date],
+  deleted: { type: Boolean, default: false }
 }));
 
 const booking = new Schema({
